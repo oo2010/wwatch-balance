@@ -1,0 +1,15 @@
+{
+  "name": "wwatch-balance",
+  "version": "0.1.0",
+  "description": "Polling balance watcher CLI for EVM-style addresses with JSON-RPC output and delta logs.",
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/wwatch.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "author": "D. Santos",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  }
+}
