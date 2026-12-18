@@ -106,3 +106,14 @@ test('formatSample emits stable JSON fields', () => {
   assert.equal(parsed.balanceWei, '2500000000000000000');
   assert.match(formatSample('0xabc', sample, false), /\+0\.5 ETH/);
 });
+
+test('formatSample includes raw wei for scripts', () => {
+  const sample = {
+    balance: 1n,
+    delta: null,
+    checkedAt: new Date('2024-01-01T00:00:00Z'),
+  };
+  const parsed = JSON.parse(formatSample('0xabc', sample, true)) as Record<string, unknown>;
+  assert.equal(parsed.balanceWei, '1');
+  assert.equal(parsed.deltaWei, null);
+});
